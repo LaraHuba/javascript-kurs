@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Übung u_eingabe</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="stylesheet" href="../css/kurs-navigation.css">
+    <link rel="stylesheet" href="../css/style.min.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="wrapper">
+            <h1>Übung »u_zahl«</h1>
+        </div>
+    </header>
+
+    <main class="wrapper">
+
+        <script>
+            let ersteZahl = prompt(" Erste Zahl: ");
+            let zweiteZahl = prompt("zwite Zahl :");
+            let größer;
+
+            if (ersteZahl > zweiteZahl) {
+                document.write("<p> Ihre Eingaben : " + ersteZahl + " und " + zweiteZahl + "<br>" + " Die Größer Zahl ist " + ersteZahl + "</p>");
+            }
+            else if (ersteZahl < zweiteZahl) {
+                document.write("<p> Ihre Eingaben : " + ersteZahl + " und " + zweiteZahl + "<br>" + " Die Größer Zahl ist " + zweiteZahl + "</p>");
+            }
+            else {
+                document.write("<p> Ihre Eingaben : " + ersteZahl + " und " + zweiteZahl + "<br>" + " Die beiden zahlen sind gleich" + "</p>");
+            }
+
+
+        </script>
+
+    </main>
+
+    <script src="../js/kurs-navigation.js"></script>
+</body>
+
+</html>
