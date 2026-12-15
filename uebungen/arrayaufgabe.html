@@ -20,26 +20,29 @@
 
         <script>
 
+
             console.info("\n Lege ein Array names an und gib den 2. Namen aus");
 
-            const names = ["Paulin", "Leo"];
-            console.log("names: ", names);
+            const names = ["Paulin", "Leo", "Mania"];
+            console.log("names:", names);
+            console.log("Zweiter Name:", names[1]);
 
 
             console.info("\n Füge hinten einen Namen hinzu und entferne danach den ersten Namen.");
 
-            names.push("Klaus", names);
-            console.log("Push: ", names);
+            names.push("Klaus");
+            console.log("Nach Push:", names);
 
+            let deletedItem = names.shift();
+            console.log("Nach Shift:", names);
+            console.log("Gelöschter Name:", deletedItem);
 
-            let deletedItem = names.pop("");
-            console.log("Nach pop: ", names);
-            console.log("Gelöschtes Element : ", deletedItem);
 
             console.info("\n Erzeuge ein neues Array mit allen Namen in GROSSBUCHSTABEN (toUpperCase)");
 
-            const namesUpper = ["Paulin", "Leo", "Klaus"];
-            console.log("names: ", namesUpper);
+            const namesUpper = names.map(name => name.toUpperCase());
+
+            console.log("Namen in Großbuchstaben:", namesUpper);
 
         </script>
     </main>
