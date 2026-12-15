@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indizierte Arrays</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="stylesheet" href="../css/kurs-navigation.css">
+    <link rel="stylesheet" href="../css/style.min.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="wrapper">
+            <h1>Aufgabe Arrays</h1>
+        </div>
+    </header>
+    <main class="wrapper">
+
+        <script>
+
+            console.info("\n Lege ein Array names an und gib den 2. Namen aus");
+
+            const names = ["Paulin", "Leo"];
+            console.log("names: ", names);
+
+
+            console.info("\n Füge hinten einen Namen hinzu und entferne danach den ersten Namen.");
+
+            names.push("Klaus", names);
+            console.log("Push: ", names);
+
+
+            let deletedItem = names.pop("");
+            console.log("Nach pop: ", names);
+            console.log("Gelöschtes Element : ", deletedItem);
+
+            console.info("\n Erzeuge ein neues Array mit allen Namen in GROSSBUCHSTABEN (toUpperCase)");
+
+            const namesUpper = ["Paulin", "Leo", "Klaus"];
+            console.log("names: ", namesUpper);
+
+        </script>
+    </main>
+    <script src="../js/kurs-navigation.js"></script>
+</body>
+
+</html>
