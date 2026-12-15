@@ -16,38 +16,49 @@
         </div>
     </header>
     <main class="wrapper">
-        <p>
+        <table border="1">
             <script>
 
+                document.write("<tr>");
                 for (let i = 1; i <= 15; i++) {
-                    document.write(` ${i} `);
+                    document.write(`<td> ${i} </td>`);
                 }
-                document.write("<br>");
-                count = 0;
+                document.write("</tr>");
+
+                document.write("<tr>");
+                let count = 0;
                 for (let j = 0; j < 15; j++) {
                     count = (count + 2);
-                    document.write(` ${count} `);
+                    document.write(`<td> ${count} </td>`);
                 }
-                document.write("<br>");
+                document.write("</tr>");
+
+                document.write("<tr>");
                 count = 0;
                 for (let j = 0; j < 15; j++) {
                     count = (count + 3);
-                    document.write(` ${count} `);
+                    document.write(`<td> ${count} </td>`);
                 }
-                document.write("<br>");
+                document.write("</tr>");
+
+                document.write("<tr>");
                 count = 0;
                 for (let j = 0; j < 15; j++) {
                     count = (count + 4);
-                    document.write(` ${count} `);
+                    document.write(`<td> ${count} </td>`);
                 }
-                document.write("<br>");
+                document.write("</tr>");
+
+                document.write("<tr>");
                 count = 0;
                 for (let j = 0; j < 15; j++) {
                     count = (count + 5);
-                    document.write(` ${count} `);
+                    document.write(`<td> ${count} </td>`);
                 }
+                document.write("</tr>");
+
             </script>
-        </p>
+        </table>
     </main>
     <script src="../js/kurs-navigation.js"></script>
 </body>
