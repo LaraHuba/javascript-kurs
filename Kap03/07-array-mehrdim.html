@@ -37,6 +37,12 @@
       ];
       console.log("grid:", grid);
 
+      // Zugriff auf einzelne Werte
+      console.log("Element erst Zeile, Zweite Spalte:", grid[0][1]);
+      console.log("Element dritte Zeile, dritte Spalte:", grid[2][2]);
+
+
+
 
 
       /**
@@ -50,9 +56,18 @@
         ["Ben", 9],
       ];
 
+      console.info("\n ***** Doppelte forSchleife *****");
 
-      // console.info("\n***** forEach verschachtelt: *****");
+      for (let r = 0; r < table.length; r++) {
+        for (let c = 0; c < table[r].length; c++) {
 
+          console.log(`[${r}][${c}] =`, table[r][c]);
+        }
+      }
+      console.info("\n***** forEach verschachtelt: *****");
+      table.forEach((row, r) => {
+        row.forEach((cell, c) => console.log(`[${r}][${c}] =`, cell));
+      });
 
 
       /**
@@ -60,17 +75,29 @@
        * 
        * 3D-Arrays findest Du z.B. bei Levels in Spielen oder Zeitscheiben (Frame-by-frame).
       */
-      // console.info("\n***** 3D-Array: Ebenen / Seiten / Frames *****");
+      console.info("\n***** 3D-Array: Ebenen / Seiten / Frames *****");
 
 
+      const cube = [
+        [//Ebene 0 
+          ["a0", "a1"], // Seite 0
+          ["a3", "a4"]   // Seite 1
+        ],
+        [//Ebene 1
+          ["b0", "b1"], // Seite 0
+          ["b3", "b4"] // Seite 1
+        ]
+      ];
 
+      // Zugriff auf einzelne Werte
+      console.log("Ebene1, Seite 0, Frame 1 : ", cube[1][0][1])
       /**
        * * Praktisch: Array von Objekten (oft besser lesbar)
        * 
        * Für echte Daten ist ein Array von Objekten häufig leichter zu verstehen als eine „Matrix“ aus rohen Werten.
       */
 
-      // console.info("\n***** Praktisch: Array von Objekten (oft besser lesbar) *****");
+      console.info("\n***** Praktisch: Array von Objekten (oft besser lesbar) *****");
 
       const users = [
         { id: 1, name: "Anna", skills: ["HTML", "CSS"] },
@@ -79,6 +106,9 @@
       ];
 
 
+      console.log("2. User, 1. Skill: ", users[1].skills[0]);
+      const allSkills = users.flatMap(u => u.skills);
+      console.log("All Skills (flatmap): ", allSkills);
       /**
        * ! Übungen
        * ? Kap03 (nur die Übungen 2 und 3) und 
