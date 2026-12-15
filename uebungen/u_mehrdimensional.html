@@ -18,21 +18,57 @@
     <main class="wrapper">
         <table border="1">
             <script>
-                document.write("<tr>");
-                for (let i = 1; i <= 14; i++) {
-                    document.write(`<td> ${i} </td>`);
+                const numarray = [
+                    [
+                        [], [], [], [], []
+                    ],
+                    [
+                        [], [], [], [], []
+                    ],
+                    []
+
+
+                ];
+
+                // 15 Zufallszahlen erzeugen
+                for (let i = 0; i < 15; i++) {
+                    numarray[i] = Math.floor(Math.random() * 11) + 20;
                 }
+
+                // Erste Zeile: Positionen
+                document.write("<tr>");
+
+                for (let i = 0; i < numarray.length; i++) {
+                    document.write("<td>" + i + "</td>");
+                }
+
                 document.write("</tr>");
 
+                // Zweite Zeile: Werte
                 document.write("<tr>");
-                let count = 0;
-                for (let j = 0; j < 15; j++) {
-                    count = (count + 2);
-                    document.write(`<td> ${count} </td>`);
+
+                for (let i = 0; i < numarray.length; i++) {
+                    document.write("<td>" + numarray[i] + "</td>");
                 }
+
                 document.write("</tr>");
 
+                let maxi = numarray[0];
 
+                for (let i = 1; i < numarray.length; i++) {
+
+                    if (numarray[i] > maxi) {
+                        maxi = numarray[i];
+                    }
+                }
+                document.write("Maximum: " + maxi + "<br>");
+                for (let i = 1; i < numarray.length; i++) {
+
+                    if (numarray[i] == maxi) {
+                        document.write(" Position des Maximum: " + i);
+                    }
+
+                }
 
             </script>
         </table>

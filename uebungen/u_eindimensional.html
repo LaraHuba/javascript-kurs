@@ -43,17 +43,22 @@
 
                 document.write("</tr>");
 
-                for (let i = 0; i < 15; i++) {
-                    if (numarray[i] > numarray[i + 1]) {
-                        maxi = numarray[i];
+                let maxi = numarray[0];
 
-                    }
-                    else {
+                for (let i = 1; i < numarray.length; i++) {
+
+                    if (numarray[i] > maxi) {
                         maxi = numarray[i];
+                    }
+                }
+                document.write("Maximum: " + maxi + "<br>");
+                for (let i = 1; i < numarray.length; i++) {
+
+                    if (numarray[i] == maxi) {
+                        document.write(" Position des Maximum: " + i);
                     }
 
                 }
-                console.log("Maximum : ", maxi);
 
             </script>
         </table>
