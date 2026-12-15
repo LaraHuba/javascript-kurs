@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="utf-8">
+    <title> Übung u_eindimensional</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="stylesheet" href="../css/kurs-navigation.css">
+    <link rel="stylesheet" href="../css/style.min.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="wrapper">
+            <h1> Übung u_eindimensional</h1>
+        </div>
+    </header>
+    <main class="wrapper">
+        <table border="1">
+            <script>
+                document.write("<tr>");
+                for (let i = 1; i <= 14; i++) {
+                    document.write(`<td> ${i} </td>`);
+                }
+                document.write("</tr>");
+
+                document.write("<tr>");
+                let count = 0;
+                for (let j = 0; j < 15; j++) {
+                    count = (count + 2);
+                    document.write(`<td> ${count} </td>`);
+                }
+                document.write("</tr>");
+
+
+
+            </script>
+        </table>
+    </main>
+    <script src="../js/kurs-navigation.js"></script>
+</body>
+
+</html>
