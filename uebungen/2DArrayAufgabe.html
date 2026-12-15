@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mehrdimensionale Arrays</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="stylesheet" href="../css/kurs-navigation.css">
+    <link rel="stylesheet" href="../css/style.min.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="wrapper">
+            <h1>Mehrdimensionale Arrays_Aufgabe</h1>
+        </div>
+    </header>
+    <main class="wrapper">
+        <script>
+
+            console.info("\n***** Lege ein 2D-Array seats mit 2 Reihen à 3 Plätzen an (z.B. Zahlen).*****");
+
+            const seats = [
+                [10, 20, 30],
+                [40, 50, 60]
+            ];
+            console.log("Seats:", seats);
+
+            console.info("\n***** Ändere den Platz in Reihe 2, Spalte 3 auf 99.*****");
+
+
+            seats[1][2] = 99;
+            console.log("Seats:", seats);
+
+            console.info("\n ***** Berechne die Summe aller Plätze***** ");
+
+            let sum = 0;
+
+            for (let i = 0; i < seats.length; i++) {
+
+                for (let j = 0; j < seats[i].length; j++) {
+
+                    sum += seats[i][j];
+
+                }
+            }
+
+            console.log("Summe:", sum);
+
+
+        </script>
+    </main>
+    <script src="../js/kurs-navigation.js"></script>
+</body>
+
+</html>
