@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-    <title> Übung u_eindimensional</title>
+    <title> Übung u_mehrmensional</title>
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
     <link rel="stylesheet" href="../css/kurs-navigation.css">
     <link rel="stylesheet" href="../css/style.min.css">
@@ -12,34 +12,32 @@
 <body>
     <header class="site-header">
         <div class="wrapper">
-            <h1> Übung u_eindimensional</h1>
+            <h1> Übung u_Mehrdimensional</h1>
         </div>
     </header>
     <main class="wrapper">
         <table border="1">
             <script>
-                const numarray = [
-                    [
-                        [], [], [], [], []
-                    ],
-                    [
-                        [], [], [], [], []
-                    ],
-                    []
-
-
-                ];
+                const numarray = [[], [], []];
 
                 // 15 Zufallszahlen erzeugen
-                for (let i = 0; i < 15; i++) {
-                    numarray[i] = Math.floor(Math.random() * 11) + 20;
+                for (let i = 0; i < 3; i++) {
+
+                    for (let j = 0; j < 5; j++) {
+
+                        numarray[i][j] = Math.floor(Math.random() * 11) + 20;
+
+                    }
                 }
+
+                console.log(numarray);
 
                 // Erste Zeile: Positionen
                 document.write("<tr>");
 
                 for (let i = 0; i < numarray.length; i++) {
-                    document.write("<td>" + i + "</td>");
+                    for (let j = 0; j < numarray.length; j++)
+                        document.write("<td>" + i + "/ " + j + "</td>");
                 }
 
                 document.write("</tr>");
