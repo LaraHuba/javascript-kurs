@@ -2,9 +2,8 @@
 <html lang="de">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Assoziative Arrays</title>
+    <meta charset="utf-8">
+    <title>1.7 Übung »u_funktion«</title>
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
     <link rel="stylesheet" href="../css/kurs-navigation.css">
     <link rel="stylesheet" href="../css/style.min.css">
@@ -13,30 +12,18 @@
 <body>
     <header class="site-header">
         <div class="wrapper">
-            <h1>ArraysAufgabe</h1>
+            <h1> 1.7 Übung »u_funktion«</h1>
         </div>
     </header>
     <main class="wrapper">
-
         <script>
-            document.write("\n ******ein  Erstelle ******* ");
+            const mittw = function (x, y, z) {
+                return (x + y + z) / 3;
 
-            const queue = ["kunde1", "kunde2", "kunde3"];
-            console.log("Queue:", queue);
+            };
 
-            document.write("\n***** Alle Keys ausgeben *****");
+            console.log("Der Mittelwert von 2.4, -3.6 und 7.5 ist: " + mittw(2.4, -3.6, 7.5));
 
-            console.log("Keys:", Object.keys(queue));
-
-            console.info("\n***** year um 1 erhöhen *****");
-
-            book.year++;
-
-            console.log("Neues Jahr:", book.year);
-
-            console.log("Aktualisiertes Book:", book);
-
-            console.log("Entries:", Object.entries(book));
         </script>
     </main>
     <script src="../js/kurs-navigation.js"></script>
