@@ -7,6 +7,14 @@
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
     <link rel="stylesheet" href="../css/kurs-navigation.css">
     <link rel="stylesheet" href="../css/style.min.css">
+    <script>
+        function absatzAusgabe(...texte) {
+            for (let text of texte) {
+                document.write("<p>" + text + "</p>");
+            }
+        }
+    </script>
+
 </head>
 
 <body>
@@ -17,6 +25,13 @@
     </header>
     <main class="wrapper">
         <script>
+            absatzAusgabe("Hallo", "Ich bin da", "Wie geht es dir!");
+
+            const summe = function (a, b) {
+                return a + b;
+            };
+            document.write("Sum von 4 und 5 = " + summe(4, 5));
+
             const mittw = function (x, y, z) {
                 return (x + y + z) / 3;
 
