@@ -25,19 +25,19 @@
     </section>
     <script>
 
-    function test(par1, par2) {
-      console.log("Parameter 1 mit dem Wert: " + par1);
-      console.log("Parameter 2 mit dem Wert: " + par2);
+      function test(par1, par2) {
+        console.log("Parameter 1 mit dem Wert: " + par1);
+        console.log("Parameter 2 mit dem Wert: " + par2);
 
-      for( let i = 2; i < arguments.length; i++ ) {
-        console.log("Zusätzliche Parameter " + (i - 1) + " mit dem Wert: " + arguments[i]);       
+        for (let i = 2; i < arguments.length; i++) {
+          console.log("Zusätzliche Parameter " + (i - 1) + " mit dem Wert: " + arguments[i]);
+        }
+
       }
-      
-    }
 
-    test(10, 11, 12, 13, 14, 15, 16);
+      test(10, 11, 12, 13, 14, 15, 16, "Ende");
 
-  </script>
+    </script>
   </main>
   <script src="../js/kurs-navigation.js"></script>
 </body>
