@@ -2,76 +2,80 @@
 <html lang="de">
 
 <head>
-    <meta charset="utf-8">
-    <title> Übung u_mehrmensional</title>
-    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-    <link rel="stylesheet" href="../css/kurs-navigation.css">
-    <link rel="stylesheet" href="../css/style.min.css">
+    <meta charset="UTF-8">
+    <title>Zweidimensionales Feld</title>
 </head>
 
 <body>
-    <header class="site-header">
-        <div class="wrapper">
-            <h1> Übung u_Mehrdimensional</h1>
-        </div>
-    </header>
-    <main class="wrapper">
-        <table border="1">
-            <script>
-                const numarray = [[], [], []];
 
-                // 15 Zufallszahlen erzeugen
-                for (let i = 0; i < 3; i++) {
+    <h3>Zweidimensionales Feld (3 x 5)</h3>
 
-                    for (let j = 0; j < 5; j++) {
+    <script>
+        let feld = [];
 
-                        numarray[i][j] = Math.floor(Math.random() * 11) + 20;
+        // Feld mit Zufallszahlen füllen
+        for (let i = 0; i < 3; i++) {
+            feld[i] = [];
 
-                    }
+            for (let j = 0; j < 5; j++) {
+                feld[i][j] = Math.floor(Math.random() * 11) + 20;
+            }
+        }
+
+        // Größten Wert ermitteln
+        let groessterWert = feld[0][0];
+
+        for (let i = 0; i < 3; i++) {
+            for (let j = 0; j < 5; j++) {
+                if (feld[i][j] > groessterWert) {
+                    groessterWert = feld[i][j];
                 }
+            }
+        }
 
-                console.log(numarray);
+        // Tabelle erstellen
+        document.write("<table border='1' cellpadding='10'>");
 
-                // Erste Zeile: Positionen
-                document.write("<tr>");
+        // Kopfzeile
+        document.write("<tr><td></td>");
 
-                for (let i = 0; i < numarray.length; i++) {
-                    for (let j = 0; j < numarray.length; j++)
-                        document.write("<td>" + i + "/ " + j + "</td>");
+        for (let j = -1; j < 4; j++) {
+            document.write("<td>" + (j + 1) + "</td>");
+        }
+
+
+        document.write("</tr>");
+
+        // Tabelleninhalt
+        for (let i = 0; i < 3; i++) {
+            document.write("<tr>");
+            document.write("<td>" + i + "</td>");
+
+            for (let j = 0; j < 5; j++) {
+                document.write("<td>" + feld[i][j] + "</td>");
+            }
+
+            document.write("</tr>");
+        }
+
+        document.write("</table>");
+
+        // Größten Wert und Positionen ausgeben
+        document.write("<h3>Größter Wert: " + groessterWert + "</h3>");
+        document.write("<h3>Position(en):</h3>");
+
+        for (let i = 0; i < 3; i++) {
+            for (let j = 0; j < 5; j++) {
+                if (feld[i][j] === groessterWert) {
+                    document.write(
+                        "Zeile: " + i +
+                        ", Spalte: " + j + "<br>"
+                    );
                 }
+            }
+        }
+    </script>
 
-                document.write("</tr>");
-
-                // Zweite Zeile: Werte
-                document.write("<tr>");
-
-                for (let i = 0; i < numarray.length; i++) {
-                    document.write("<td>" + numarray[i] + "</td>");
-                }
-
-                document.write("</tr>");
-
-                let maxi = numarray[0];
-
-                for (let i = 1; i < numarray.length; i++) {
-
-                    if (numarray[i] > maxi) {
-                        maxi = numarray[i];
-                    }
-                }
-                document.write("Maximum: " + maxi + "<br>");
-                for (let i = 1; i < numarray.length; i++) {
-
-                    if (numarray[i] == maxi) {
-                        document.write(" Position des Maximum: " + i);
-                    }
-
-                }
-
-            </script>
-        </table>
-    </main>
-    <script src="../js/kurs-navigation.js"></script>
 </body>
 
 </html>
