@@ -43,36 +43,57 @@
 
     // klassisch
     
+    //const red   = rgb[0];
+    //const green = rgb[1];
+    //const blue  = rgb[2];
+    //console.log(red, green, blue);
 
     /* mit Destrukturierung */
-    
-    
+
+    const [red, green, blue] = rgb;
+    console.log(red, green, blue);
 
     // Mit Überspringen von Werten
-    const user = ["Anna", "Müller", 32];
 
+    const user = ["Anna", "Müller", 32];
+   const [firstname, , age]= user;
+   console.log(firstname, age);
     
 
     // Mit Default-Werten
     const coords = [10];
-
+    const [x = 0, y= 0]= coords;
+    console.log( x, y);
     
 
     // ---------------------------
     // 2. Objekt-Destrukturierung
     // ---------------------------
-    // console.log("\n***** 2. Objekt-Destrukturierung *****");
+     console.log("\n***** 2. Objekt-Destrukturierung *****");
+      const produkt = {
+      id: 101,
+      title: "klett",
+      price: 199.29,
+      inStock: true
 
+      };
 
     // klassisch
+  const title = produkt.title;
+  const price= produkt.price;
+  console.log(title, price);
 
     // Destrukturiert
     const { title: name, price: cost } = product;
 
-  
+  console.log(name, cost);
 
     // Mit Default-Wert
-  
+     
+
+    const {title: t, discount = 0 }= produkt;
+    console.log(t, discount);
+    
     
 
     // ---------------------------

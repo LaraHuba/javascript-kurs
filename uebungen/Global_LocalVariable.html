@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="utf-8">
+    <title>1.7 Übung »u_funktion«</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="stylesheet" href="../css/kurs-navigation.css">
+    <link rel="stylesheet" href="../css/style.min.css">
+
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="wrapper">
+            <h1> Global Variables / Local Variables</h1>
+        </div>
+    </header>
+    <main class="wrapper">
+        <script>
+            //Global Variables
+            let BenutzerAnzahl = 100;
+            let Versionsnummer = 3;
+            function funk() {
+                //Local Variables
+                let Kundennummer = 12345;
+                let Kundenname = "Ahmed";
+
+
+                document.write("Benutzeranzahl: " + BenutzerAnzahl + "<br>");
+                document.write("Versionsnummer: " + Versionsnummer + "<br>");
+                document.write("Kundennummer: " + Kundennummer + "<br>");
+                document.write("Kundenname: " + Kundenname + "<br>");
+            }
+
+            funk();
+
+
+
+
+        </script>
+    </main>
+    <script src="../js/kurs-navigation.js"></script>
+</body>
+
+</html>

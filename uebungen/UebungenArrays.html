@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrays</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="stylesheet" href="../css/kurs-navigation.css">
+    <link rel="stylesheet" href="../css/style.min.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="wrapper">
+            <h1>Übungen Arrays 16.12.2026</h1>
+        </div>
+    </header>
+    <main class="wrapper">
+
+        <script>
+
+            const queue = ["Kunde1", "Kunde2", "Kunde3"];
+            document.write("Quere: " + queue + "<br>");
+            queue.push("Kunde4");
+            document.write("Nach Push: " + queue + "<br>");
+
+            delet = queue.shift();
+            document.write("Nach shift: " + queue + "<br>");
+
+            document.write("Gelöschtes Element : " + delet + "<br>");
+            document.write("Anzahl wartender Kunden : " + queue.length + "<br>")
+
+            document.write("-------------------" + "<br>")
+
+
+            const points = [5, 12, 8, 20, 3, 15];
+            let maxi = points[0];
+            document.write(" höchsten Punktwert : ");
+            for (let i = 0; i <= points.length; i++) {
+                if (points[i] > maxi) {
+                    maxi = points[i];
+
+                }
+
+            }
+            document.write(maxi + "<br>");
+
+            document.write("niedrigsten Punktwert : ");
+            for (let i = 0; i <= points.length; i++) {
+                if (points[i] < maxi) {
+                    maxi = points[i];
+                }
+            }
+            document.write(maxi + "<br>");
+
+            document.write("Durchschnitt aller Punkte: ");
+
+            let summe = 0;
+
+            for (let i = 0; i < points.length; i++) {
+                summe += points[i];
+            }
+
+            let durch = summe / points.length;
+
+            document.write(durch + "<br>");
+
+
+            document.write("------------------------ " + "<br>");
+
+            const stock = [12, 0, 5, 8, 0, 3];
+            let leer = 0;
+            for (let i = 0; i < stock.length; i++) {
+                if (stock[i] == 0) {
+                    leer++;
+                }
+            }
+            document.write("leere anzahl: " + leer);
+        </script>
+
+
+
+
+    </main>
+    <script src=" ../js/kurs-navigation.js">
+    </script>
+</body>
+
+</html>
