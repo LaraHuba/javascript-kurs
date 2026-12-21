@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Objekte – Übungen</title>
+</head>
+
+<body>
+
+    <h1>Übung 1: Objekte erzeugen und auslesen</h1>
+
+    <h2>Übung 2: Objekt-Methode mehrfach aufrufen</h2>
+
+    <script>
+
+        // ====================================
+        // CONSTRUCTOR RAUMSCHIFF
+        // ====================================
+
+        function Raumschiff() {
+
+            this.lichtjahre = 0;
+
+            // Methode entfernen
+            this.entfernen = function (lichtjahre) {
+
+                this.lichtjahre += lichtjahre;
+
+            };
+
+
+            // Methode zurueck
+            this.zurueck = function (lichtjahre) {
+
+                if (this.lichtjahre > lichtjahre) {
+
+                    this.lichtjahre -= lichtjahre;
+
+                    console.log(
+                        "U.S.S. Enterprise kommt zurück zur Erde: nur noch "
+                        + this.lichtjahre + " Lichtjahre;"
+                    );
+
+                }
+
+                else if (this.lichtjahre === lichtjahre) {
+
+                    this.lichtjahre = 0;
+
+                    console.log(
+                        "Willkommen zu Hause auf der Erde, U.S.S. Enterprise!"
+                    );
+
+                }
+
+                else {
+
+                    console.log(
+                        "U.S.S. Enterprise ist bereits auf der Erde gelandet!"
+                    );
+
+                }
+
+            };
+
+        }
+
+
+        // ====================================
+        // ÜBUNG 1 – AUFGABE 1
+        // ====================================
+
+        let enterprise = new Raumschiff();
+
+        enterprise.entfernen(50);
+        enterprise.entfernen(100);
+
+        enterprise.zurueck(50);
+        enterprise.zurueck(100);
+        enterprise.zurueck(50);
+
+
+        // ====================================
+        // ÜBUNG 1 – AUFGABE 2
+        // Alle Eigenschaften von Voyager
+        // mit for...in ausgeben
+        // ====================================
+
+        let voyager = new Raumschiff();
+
+        console.log("Eigenschaften von Voyager:");
+
+        for (let eigenschaft in voyager) {
+
+            console.log(eigenschaft);
+
+        }
+
+
+        // ====================================
+        // ÜBUNG 2
+        // Voyager 10-mal um 20 Lichtjahre
+        // zurücklegen
+        // ====================================
+
+        for (let i = 0; i < 10; i++) {
+
+            voyager.entfernen(20);
+
+        }
+
+        console.log(
+            "Voyager: " + voyager.lichtjahre + " Lichtjahre"
+        );
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Übung 1 – Suchen und Ersetzen</title>
+</head>
+
+<body>
+
+    <h1>Übung 1: Suchen und Ersetzen</h1>
+
+    <script>
+
+        // Aufgabe 1: Mit String-Methoden
+
+        function ersetzen(text) {
+
+            text = text.split("ä").join("ae");
+            text = text.split("ö").join("oe");
+            text = text.split("ü").join("ue");
+
+            return text;
+        }
+
+        let text1 = "Mädchen, Öl und Tür";
+
+        console.log("Aufgabe 1:");
+        console.log(ersetzen(text1));
+
+
+        // Aufgabe 2: Mit regulären Ausdrücken
+
+        function ersetzenRegex(text) {
+
+            return text.replace(/[äöü]/g, function (buchstabe) {
+
+                if (buchstabe === "ä") return "ae";
+                if (buchstabe === "ö") return "oe";
+                if (buchstabe === "ü") return "ue";
+
+            });
+
+        }
+
+        let text2 = "Mädchen, Öl und Tür";
+
+        console.log("Aufgabe 2:");
+        console.log(ersetzenRegex(text2));
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Spruch des Tages</title>
+</head>
+
+<body>
+
+    <h1>Spruch des Tages</h1>
+
+    <p id="spruch"></p>
+
+    <script src="SpruchDesTages.js"></script>
+
+    <script>
+
+        function spruchDesTages() {
+
+            let zufall = Math.floor(
+                Math.random() * sprueche.length
+            );
+
+            return sprueche[zufall];
+
+        }
+
+        document.getElementById("spruch").innerHTML =
+            spruchDesTages();
+
+    </script>
+
+</body>
+
+</html>
