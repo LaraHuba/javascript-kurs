@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Summe berechnen</title>
+    <title>1.11 Übung »u_formular«Summe berechnen</title>
 
     <script>
         function berechnen() {
@@ -14,7 +14,6 @@
             if (isNaN(zahl1)) {
                 zahl1 = 0;
             }
-
             if (isNaN(zahl2)) {
                 zahl2 = 0;
             }
@@ -26,23 +25,18 @@
 </head>
 
 <body>
-    <h2>Summe von zwei Zahlen berechnen</h2>
-
     <form>
         <p>
             Erste Zahl:
             <input type="text" id="zahl1">
         </p>
-
         <p>
             Zweite Zahl:
             <input type="text" id="zahl2">
         </p>
-
         <p>
             <input type="button" value="Berechnen" onclick="berechnen()">
         </p>
-
         <p>
             Ausgabe:<input type="text" id="ergebnis" readonly>
         </p>

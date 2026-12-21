@@ -2,11 +2,9 @@
 <html>
 
 <head>
-    <title>Mausklick auf Bild</title>
-
+    <title>1.14 Übung »u_maus« Mausklick auf Bild</title>
     <script>
         function bildKlick(event) {
-
             let x = event.offsetX;
             let y = event.offsetY;
 
@@ -28,12 +26,8 @@
 </head>
 
 <body>
-
     <img src="images/b1.jpg" id="b1" onclick="bildKlick(event)" alt="Bild">
-
     <br><br>
-
-    Klickposition:
     <input type="text" id="ausgabe" readonly>
 
 </body>

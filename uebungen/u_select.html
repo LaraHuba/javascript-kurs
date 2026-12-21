@@ -2,14 +2,13 @@
 <html>
 
 <head>
-    <title>Rechenoperationen mit Auswahlmenü</title>
+    <title>1.13 Übung »u_select« Rechenoperationen mit Auswahlmenü</title>
 
     <script>
         function berechnen() {
             let a = parseFloat(document.formular.zahl1.value);
             let b = parseFloat(document.formular.zahl2.value);
             let ergebnis = 0;
-
             if (isNaN(a)) a = 0;
             if (isNaN(b)) b = 0;
 
@@ -40,35 +39,24 @@
 </head>
 
 <body>
-
-    <h2>Rechenoperationen</h2>
-
     <form name="formular">
-
         Erste Zahl:
         <input type="text" name="zahl1">
         <br><br>
-
         Zweite Zahl:
         <input type="text" name="zahl2">
         <br><br>
-
-        Rechenoperation:
-
         <select name="operation">
             <option value="plus" selected>Addition (+)</option>
             <option value="minus">Subtraktion (-)</option>
             <option value="mal">Multiplikation (*)</option>
             <option value="geteilt">Division (/)</option>
         </select>
-
         <br><br>
-
         <input type="button" value="Berechnen" onclick="berechnen()">
-
         <br><br>
 
-        Ergebnis:
+        Ausgabe:
         <input type="text" name="ergebnis" readonly>
 
     </form>
