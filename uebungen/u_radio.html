@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Rechenoperationen</title>
+
+    <script>
+        function berechnen() {
+            let a = parseFloat(document.formular.zahl1.value);
+            let b = parseFloat(document.formular.zahl2.value);
+            let ergebnis = 0;
+
+            if (isNaN(a)) a = 0;
+            if (isNaN(b)) b = 0;
+
+            if (document.formular.operation[0].checked) {
+                ergebnis = a + b;
+            }
+            else if (document.formular.operation[1].checked) {
+                ergebnis = a - b;
+            }
+            else if (document.formular.operation[2].checked) {
+                ergebnis = a * b;
+            }
+            else if (document.formular.operation[3].checked) {
+                if (b != 0) {
+                    ergebnis = a / b;
+                }
+                else {
+                    alert("Division durch 0 ist nicht möglich!");
+                    return;
+                }
+            }
+
+            document.formular.ergebnis.value = ergebnis;
+        }
+    </script>
+</head>
+
+<body>
+
+    <h2>Rechenoperationen</h2>
+
+    <form name="formular">
+
+        Erste Zahl:
+        <input type="text" name="zahl1">
+        <br><br>
+
+        Zweite Zahl:
+        <input type="text" name="zahl2">
+        <br><br>
+
+        Rechenoperation:
+        <br>
+
+        <input type="radio" name="operation" value="plus" checked>
+        Addition (+)
+        <br>
+
+        <input type="radio" name="operation" value="minus">
+        Subtraktion (-)
+        <br>
+
+        <input type="radio" name="operation" value="mal">
+        Multiplikation (*)
+        <br>
+
+        <input type="radio" name="operation" value="geteilt">
+        Division (/)
+        <br><br>
+
+        <input type="button" value="Berechnen" onclick="berechnen()">
+        <br><br>
+
+        Ergebnis:
+        <input type="text" name="ergebnis" readonly>
+
+    </form>
+
+</body>
+
+</html>

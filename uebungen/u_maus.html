@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Mausklick auf Bild</title>
+
+    <script>
+        function bildKlick(event) {
+
+            let x = event.offsetX;
+            let y = event.offsetY;
+
+            if (x < b1.width / 2) {
+                if (y < b1.height / 2) {
+                    ausgabe.value = "Links oben";
+                } else {
+                    ausgabe.value = "Links unten";
+                }
+            } else {
+                if (y < b1.height / 2) {
+                    ausgabe.value = "Rechts oben";
+                } else {
+                    ausgabe.value = "Rechts unten";
+                }
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    <img src="images/b1.jpg" id="b1" onclick="bildKlick(event)" alt="Bild">
+
+    <br><br>
+
+    Klickposition:
+    <input type="text" id="ausgabe" readonly>
+
+</body>
+
+</html>

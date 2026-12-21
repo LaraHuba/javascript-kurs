@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Summe berechnen</title>
+
+    <script>
+        function berechnen() {
+            let zahl1 = parseFloat(document.getElementById("zahl1").value);
+            let zahl2 = parseFloat(document.getElementById("zahl2").value);
+
+            // Ungültige oder leere Eingaben werden zu 0
+            if (isNaN(zahl1)) {
+                zahl1 = 0;
+            }
+
+            if (isNaN(zahl2)) {
+                zahl2 = 0;
+            }
+
+            // Summe berechnen und ausgeben
+            document.getElementById("ergebnis").value = zahl1 + zahl2;
+        }
+    </script>
+</head>
+
+<body>
+    <h2>Summe von zwei Zahlen berechnen</h2>
+
+    <form>
+        <p>
+            Erste Zahl:
+            <input type="text" id="zahl1">
+        </p>
+
+        <p>
+            Zweite Zahl:
+            <input type="text" id="zahl2">
+        </p>
+
+        <p>
+            <input type="button" value="Berechnen" onclick="berechnen()">
+        </p>
+
+        <p>
+            Ausgabe:<input type="text" id="ergebnis" readonly>
+        </p>
+    </form>
+</body>
+
+</html>
