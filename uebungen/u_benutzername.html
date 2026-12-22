@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Benutzernamen generieren</title>
+</head>
+
+<body>
+
+    <h1>Benutzernamen generieren</h1>
+
+    <div id="ergebnis"></div>
+
+    <script>
+
+        // Ausgangsdaten
+        const name = "Thomas Schneider";
+        const personalnummer = "42";
+
+        // Namen in Vorname und Nachname zerlegen
+        const teile = name.split(" ");
+
+        const vorname = teile[0];
+        const nachname = teile[1];
+
+        // Ersten Buchstaben des Vornamens ermitteln
+        const ersterBuchstabe = vorname.charAt(0).toLowerCase();
+
+        // Nachnamen in Kleinbuchstaben umwandeln
+        const nachnameKlein = nachname.toLowerCase();
+
+        // Personalnummer auf vier Stellen ergänzen
+        const nummer = personalnummer.padStart(4, "0");
+
+        // Benutzernamen mit concat() zusammensetzen
+        const benutzername = ersterBuchstabe.concat(nachnameKlein, nummer);
+
+        // Länge des Benutzernamens ermitteln
+        const laenge = benutzername.length;
+
+        // Ergebnisse ausgeben
+        document.getElementById("ergebnis").innerHTML = `
+            <p>Vorname: ${vorname}</p>
+            <p>Nachname: ${nachname}</p>
+            <p>Personalnummer: ${nummer}</p>
+            <p>Benutzername: ${benutzername}</p>
+            <p>Länge des Benutzernamens: ${laenge} Zeichen</p>
+        `;
+
+    </script>
+
+</body>
+
+</html>

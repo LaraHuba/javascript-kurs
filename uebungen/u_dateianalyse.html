@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dateinamen analysieren</title>
+</head>
+
+<body>
+
+    <h1>Dateinamen analysieren</h1>
+
+    <div id="ergebnis"></div>
+
+    <script>
+
+        // Ausgangsdaten
+        const dateiname = "Urlaub.Sommer.2026.JPG";
+
+        // Anzahl der Zeichen
+        const anzahl = dateiname.length;
+
+        // Indizes des ersten und letzten Punktes
+        const ersterPunkt = dateiname.indexOf(".");
+        const letzterPunkt = dateiname.lastIndexOf(".");
+
+        let nameOhneEndung;
+        let dateiendung;
+        let dateityp;
+
+        // Prüfen, ob eine Dateiendung vorhanden ist
+        if (letzterPunkt === -1) {
+
+            nameOhneEndung = dateiname;
+            dateiendung = "Keine Dateiendung vorhanden";
+            dateityp = "Unbekannter Dateityp";
+
+        } else {
+
+            // Dateiname ohne Endung extrahieren
+            nameOhneEndung = dateiname.slice(0, letzterPunkt);
+
+            // Dateiendung extrahieren und in Kleinbuchstaben umwandeln
+            dateiendung = dateiname.substring(letzterPunkt + 1).toLowerCase();
+
+            // Dateityp bestimmen
+            if (["jpg", "jpeg", "png", "webp"].includes(dateiendung)) {
+                dateityp = "Bilddatei";
+            } else if (["html", "htm"].includes(dateiendung)) {
+                dateityp = "HTML-Dokument";
+            } else if (dateiendung === "pdf") {
+                dateityp = "PDF-Dokument";
+            } else {
+                dateityp = "Unbekannter Dateityp";
+            }
+        }
+
+        // Ergebnisse im HTML-Dokument ausgeben
+        document.getElementById("ergebnis").innerHTML = `
+            <p>Dateiname: ${dateiname}</p>
+            <p>Anzahl der Zeichen: ${anzahl}</p>
+            <p>Index des ersten Punktes: ${ersterPunkt}</p>
+            <p>Index des letzten Punktes: ${letzterPunkt}</p>
+            <p>Dateiname ohne Endung: ${nameOhneEndung}</p>
+            <p>Dateiendung: ${dateiendung}</p>
+            <p>Dateityp: ${dateityp}</p>
+        `;
+
+    </script>
+
+</body>
+
+</html>

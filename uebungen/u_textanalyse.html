@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Textanalyse</title>
+</head>
+
+<body>
+
+    <h1>Textanalyse</h1>
+
+    <div id="ergebnis"></div>
+
+    <h2>UTF-16-Zeichencodes</h2>
+    <div id="tabelle"></div>
+
+    <script>
+
+        // Ausgangsdaten
+        const text = "JavaScript macht Spaß";
+
+        // Anzahl der Zeichen
+        const anzahlZeichen = text.length;
+
+        // Text in Wörter zerlegen
+        const woerter = text.split(" ");
+        const anzahlWoerter = woerter.length;
+
+        // Erstes und letztes Zeichen
+        const erstesZeichen = text.charAt(0);
+        const letztesZeichen = text.charAt(text.length - 1);
+
+        // Längstes Wort finden
+        let laengstesWort = woerter[0];
+
+        for (let i = 1; i < woerter.length; i++) {
+            if (woerter[i].length > laengstesWort.length) {
+                laengstesWort = woerter[i];
+            }
+        }
+
+        // Vokale zählen
+        let anzahlVokale = 0;
+        const vokale = "aeiou";
+
+        for (let i = 0; i < text.length; i++) {
+            if (vokale.includes(text[i].toLowerCase())) {
+                anzahlVokale++;
+            }
+        }
+
+        // Text in Groß- und Kleinbuchstaben
+        const gross = text.toUpperCase();
+        const klein = text.toLowerCase();
+
+        // Text rückwärts ausgeben
+        let rueckwaerts = "";
+
+        for (let i = text.length - 1; i >= 0; i--) {
+            rueckwaerts += text[i];
+        }
+
+        // Ergebnisse anzeigen
+        document.getElementById("ergebnis").innerHTML = `
+            <p>Text: ${text}</p>
+            <p>Anzahl der Zeichen: ${anzahlZeichen}</p>
+            <p>Anzahl der Wörter: ${anzahlWoerter}</p>
+            <p>Erstes Zeichen: ${erstesZeichen}</p>
+            <p>Letztes Zeichen: ${letztesZeichen}</p>
+            <p>Längstes Wort: ${laengstesWort}</p>
+            <p>Anzahl der Vokale: ${anzahlVokale}</p>
+            <p>Großbuchstaben: ${gross}</p>
+            <p>Kleinbuchstaben: ${klein}</p>
+            <p>Rückwärts: ${rueckwaerts}</p>
+        `;
+
+        // Zusatzaufgabe: UTF-16-Zeichencodes
+        let htmlTabelle = `
+            <table border="1">
+                <tr>
+                    <th>Index</th>
+                    <th>Zeichen</th>
+                    <th>Zeichencode</th>
+                </tr>
+        `;
+
+        for (let i = 0; i < text.length; i++) {
+            htmlTabelle += `
+                <tr>
+                    <td>${i}</td>
+                    <td>${text[i]}</td>
+                    <td>${text.charCodeAt(i)}</td>
+                </tr>
+            `;
+        }
+
+        htmlTabelle += "</table>";
+
+        document.getElementById("tabelle").innerHTML = htmlTabelle;
+
+    </script>
+
+</body>
+
+</html>
