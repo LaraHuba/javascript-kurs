@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>MouseEvent</title>
+</head>
+
+<body>
+
+    <h2>Mausklick auswerten</h2>
+
+    <div id="ausgabe">
+        Klicke mit der Maus auf eine beliebige Stelle.
+    </div>
+
+    <script>
+
+        document.addEventListener("mouseup", pos);
+
+        function pos(event) {
+
+            let text = "Informationen zum Mausklick:<br>";
+
+            text += "Mausposition X: " + event.clientX + "<br>";
+            text += "Mausposition Y: " + event.clientY + "<br>";
+            text += "Bildschirm X: " + event.screenX + "<br>";
+            text += "Bildschirm Y: " + event.screenY + "<br>";
+            text += "Verwendete Maustaste: " + event.button + "<br>";
+            text += "Strg gedrückt: " + event.ctrlKey + "<br>";
+            text += "Shift gedrückt: " + event.shiftKey + "<br>";
+            text += "Alt gedrückt: " + event.altKey;
+
+            document.getElementById("ausgabe").innerHTML = text;
+
+        }
+
+    </script>
+
+</body>
+
+</html>

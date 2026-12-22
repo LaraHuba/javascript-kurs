@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kapitel 8 – DOM Übungen</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: white;
+        }
+
+        h1 {
+            color: darkblue;
+        }
+
+        h2 {
+            color: #333;
+            margin-top: 30px;
+        }
+
+        table {
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        td {
+            border: 1px solid #999;
+            padding: 10px;
+            text-align: center;
+        }
+
+        img {
+            cursor: pointer;
+        }
+
+        .vorschau {
+            width: 120px;
+            height: 90px;
+            object-fit: cover;
+        }
+
+        #grossesBild {
+            max-width: 500px;
+            display: block;
+            margin-top: 15px;
+        }
+
+        #information {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #eee;
+        }
+
+        hr {
+            margin-top: 35px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Kapitel 8: Das DOM-Konzept</h1>
+
+
+    <!-- ================================= -->
+    <!-- ÜBUNG 1: BILDANZEIGE -->
+    <!-- ================================= -->
+
+    <h2>Übung 1: Bildanzeige</h2>
+
+    <p>Klicke auf ein Bild, um es groß anzuzeigen.</p>
+
+    <table>
+        <tr>
+            <td>
+                <img class="vorschau" src="images/fruehling.gif" alt="Frühling">
+                <p>Frühling</p>
+            </td>
+
+            <td>
+                <img class="vorschau" src="images/sommer.gif" alt="Sommer">
+                <p>Sommer</p>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <img class="vorschau" src="images/herbst.gif" alt="Herbst">
+                <p>Herbst</p>
+            </td>
+
+            <td>
+                <img class="vorschau" src="images/winter.gif" alt="Winter">
+                <p>Winter</p>
+            </td>
+        </tr>
+    </table>
+
+    <h3>Großes Bild:</h3>
+
+    <img id="grossesBild" src="" alt="" style="display: none;">
+    <hr>
+    <!-- ================================= -->
+    <!-- ÜBUNG 2: EINGABEFENSTER UND ZEITGEBER -->
+    <!-- ================================= -->
+
+    <h2>Übung 2: Eingabefenster und Zeitgeber</h2>
+
+    <p>Klicke auf ein Bild, um zusätzliche Informationen anzuzeigen.</p>
+
+    <table>
+        <tr>
+            <td>
+                <img class="vorschau" src="images/fruehling.jpg" alt="Frühling">
+            </td>
+
+            <td>
+                <img class="vorschau" src="images/sommer.jpg" alt="Sommer">
+            </td>
+
+            <td>
+                <img class="vorschau" src="images/herbst.jpg" alt="Herbst">
+            </td>
+
+            <td>
+                <img class="vorschau" src="images/winter.jpg" alt="Winter">
+            </td>
+        </tr>
+    </table>
+
+    <div id="information"></div>
+
+
+    <hr>
+
+
+    <!-- ================================= -->
+    <!-- ÜBUNG 3: DOKUMENTEIGENSCHAFTEN -->
+    <!-- ================================= -->
+
+    <h2>Übung 3: Dokumenteigenschaften auslesen und ändern</h2>
+
+    <p>Aktuelle URL:</p>
+
+    <a id="aktuelleURL"><a />
+
+        <p>Vorherige URL:</p>
+
+        <a id="vorherigeURL"><a />
+
+
+
+            <script>
+
+                // =================================
+                // ÜBUNG 1: BILDANZEIGE
+                // =================================
+
+                let bilder = document.querySelectorAll(
+                    "table:first-of-type img"
+                );
+
+                let grossesBild = document.getElementById(
+                    "grossesBild"
+                );
+
+                bilder.forEach(function (bild) {
+
+                    bild.addEventListener("click", function () {
+
+                        grossesBild.src = bild.src;
+
+                        grossesBild.alt = bild.alt;
+
+                        grossesBild.style.display = "block";
+
+                    });
+
+                });
+
+
+                // =================================
+                // ÜBUNG 2: EINGABEFENSTER UND ZEITGEBER
+                // =================================
+
+                let bilder2 = document.querySelectorAll(
+                    "table:nth-of-type(2) img"
+                );
+
+                let information = document.getElementById(
+                    "information"
+                );
+
+                let timer;
+
+
+                bilder2.forEach(function (bild) {
+
+                    bild.addEventListener("click", function () {
+
+                        let sekunden = prompt(
+                            "Wie viele Sekunden soll die Information angezeigt werden? (1-20)"
+                        );
+
+                        if (sekunden === null) {
+                            return;
+                        }
+
+                        sekunden = Number(sekunden);
+
+                        if (
+                            !Number.isFinite(sekunden) ||
+                            sekunden < 1 ||
+                            sekunden > 20
+                        ) {
+
+                            alert(
+                                "Bitte eine Zeit zwischen 1 und 20 Sekunden eingeben!"
+                            );
+
+                            return;
+                        }
+
+
+                        clearTimeout(timer);
+
+
+                        information.innerHTML =
+                            "Bild: " + bild.alt +
+                            "<br>URL: " + bild.src;
+
+
+                        timer = setTimeout(function () {
+
+                            information.innerHTML = "";
+
+                        }, sekunden * 1000);
+
+                    });
+
+                });
+
+
+                // =================================
+                // ÜBUNG 3: DOKUMENTEIGENSCHAFTEN
+                // =================================
+                // Hintergrundfarbe ändern
+                document.body.style.backgroundColor = "lightblue";
+
+                // Aktuelle URL anzeigen
+                let aktuell = document.getElementById("aktuelleURL");
+
+                aktuell.textContent = document.URL;
+                aktuell.href = document.URL;
+
+
+                // Vorherige URL anzeigen
+                let vorher = document.getElementById("vorherigeURL");
+
+                vorher.textContent = document.referrer;
+                vorher.href = document.referrer;
+
+
+            </script>
+
+</body>
+
+</html>

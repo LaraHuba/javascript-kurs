@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Zeichen zählen</title>
+</head>
+
+<body>
+
+    <h1>Zeichen zählen</h1>
+    <p>Bitte Maximal 200 Zeichen eingeben</p>
+
+    <textarea id="text" rows="15" cols="70"></textarea>
+
+    <p id="anzeige">0 / 200 Zeichen</p>
+
+    <p id="meldung"></p>
+
+    <script>
+        const maxZeichen = 200;
+
+        const textarea = document.getElementById("text");
+        const anzeige = document.getElementById("anzeige");
+        const meldung = document.getElementById("meldung");
+        textarea.value = "";
+        anzeige.textContent = "0 / 200 Zeichen";
+        meldung.textContent = "";
+        textarea.addEventListener("input", function () {
+
+            let anzahl = textarea.value.length;
+
+            anzeige.textContent = anzahl + " / " + maxZeichen + " Zeichen";
+
+            if (anzahl > maxZeichen) {
+                let zuViel = anzahl - maxZeichen;
+
+                meldung.textContent =
+                    "Sie müssen " + zuViel + " Zeichen entfernen!";
+            } else {
+                meldung.textContent = "";
+            }
+
+        });
+    </script>
+
+</body>
+
+</html>
