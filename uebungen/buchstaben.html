@@ -19,7 +19,9 @@
             text = text.split("ä").join("ae");
             text = text.split("ö").join("oe");
             text = text.split("ü").join("ue");
-
+            text = text.split("Ä").join("Ae");
+            text = text.split("Ö").join("Oe");
+            text = text.split("Ü").join("Ue");
             return text;
         }
 
@@ -30,17 +32,19 @@
 
 
         // Aufgabe 2: Mit regulären Ausdrücken
-
         function ersetzenRegex(text) {
 
-            return text.replace(/[äöü]/g, function (buchstabe) {
+            return text.replace(/[äöüÄÖÜ]/g, function (buchstabe) {
 
                 if (buchstabe === "ä") return "ae";
                 if (buchstabe === "ö") return "oe";
                 if (buchstabe === "ü") return "ue";
 
-            });
+                if (buchstabe === "Ä") return "Ae";
+                if (buchstabe === "Ö") return "Oe";
+                if (buchstabe === "Ü") return "Ue";
 
+            });
         }
 
         let text2 = "Mädchen, Öl und Tür";
