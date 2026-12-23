@@ -3,27 +3,122 @@
 
 <head>
   <meta charset="utf-8">
-  <title>Objekt, Instanzen, Eigenschaften und Methoden</title>
+  <title>Objekte, Instanzen, Eigenschaften und Methoden</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="stylesheet" href="../css/style.min.css">
   <link rel="stylesheet" href="../css/kurs-praxis.css">
 </head>
 
 <body>
+
   <header class="site-header">
     <div class="wrapper">
       <p>JavaScript · Kapitel 5</p>
-      <h1>Objekt, Instanzen, Eigenschaften und Methoden</h1>
+      <h1>Objekte, Instanzen, Eigenschaften und Methoden</h1>
     </div>
   </header>
+
   <main class="wrapper">
+
     <p>
       <script>
 
+        // Klasse Raumschiff erstellen
+        class Raumschiff {
+
+          // Konstruktor-Methode
+          constructor(name, modell, kapitaen) {
+
+            this.name = name;
+            this.modell = modell;
+            this.kapitaen = kapitaen;
+            this.entfernung = 0;
+
+          }
+
+          // Methode zum Verändern der Entfernung
+          setEntfernung(lichtjahre) {
+
+            this.entfernung += lichtjahre;
+
+            return `${this.name} ist jetzt ${this.entfernung} Lichtjahre von der Erde entfernt.<br>`;
+
+          }
+
+        }
+
+
+        // Klasse Person erstellen
+        class Person {
+
+          // Konstruktor-Methode
+          constructor(name, vorname, lebensform) {
+
+            this.name = name;
+            this.vorname = vorname;
+            this.lebensform = lebensform;
+
+          }
+
+        }
+
+
+        // Personen-Objekte erstellen
+        const k1 = new Person("Kril", "Jamis", "Mensch");
+        const k2 = new Person("Kril", "Jamis", "Mensch");
+
+
+        // Raumschiff-Objekte erstellen
+        const enterprise = new Raumschiff("Enterprise", "NCC-1007-D", k1);
+        const voyager = new Raumschiff("Voyager", "NCC-665-D", k2);
+
+
+        // Eigenschaften der Enterprise ausgeben
+        document.write("<strong>", enterprise.name, "</strong>");
+        document.write(" Modell: ", enterprise.modell, "<br>");
+
+        document.write(" - Kapitän: ");
+        document.write(
+          enterprise.kapitaen.vorname,
+          " ",
+          enterprise.kapitaen.name,
+          "<br>"
+        );
+
+        document.write(" - Lebensform: ");
+        document.write(enterprise.kapitaen.lebensform, "<br><br>");
+
+
+        // Eigenschaften der Voyager ausgeben
+        document.write("<strong>", voyager.name, "</strong>");
+        document.write(" Modell: ", voyager.modell, "<br>");
+
+        document.write(" - Kapitän: ");
+        document.write(
+          voyager.kapitaen.vorname,
+          " ",
+          voyager.kapitaen.name,
+          "<br>"
+        );
+
+        document.write(" - Lebensform: ");
+        document.write(voyager.kapitaen.lebensform, "<br><br>");
+
+
+        // Methoden aufrufen
+        document.write(enterprise.setEntfernung(5));
+
+        document.write(voyager.setEntfernung(10));
+        document.write(voyager.setEntfernung(35));
 
 
       </script>
     </p>
+
   </main>
+
   <script src="../js/kurs-navigation.js"></script>
+
 </body>
+
+</html>

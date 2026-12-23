@@ -10,22 +10,63 @@
 </head>
 
 <body>
+
   <header class="site-header">
     <div class="wrapper">
       <p>JavaScript · Kapitel 5</p>
       <h1>Prototypen, Eigenschaften und Methoden</h1>
     </div>
   </header>
+
   <main class="wrapper">
+
     <p>
       <script>
 
-    
-    
+        // Konstruktorfunktion erstellen
+        function Raumschiff(name, modell) {
+
+          // Eigenschaften
+          this.name = name;
+          this.modell = modell;
+          this.entfernung = 0;
+
+        }
+
+        // Methode über den Prototyp definieren
+        Raumschiff.prototype.entfernen = function (lichtjahre) {
+
+          this.entfernung += lichtjahre;
+
+          return `${this.name} ist jetzt ${this.entfernung} Lichtjahre von der Erde entfernt.<br>`;
+
+        };
+
+
+        // Objekte erstellen
+        const enterprise = new Raumschiff("Enterprise", "NCC-1007-D");
+        const voyager = new Raumschiff("Voyager", "NCC-665-D");
+
+
+        // Eigenschaften ausgeben
+        document.write(enterprise.name, " Modell: ", enterprise.modell, "<br>");
+        document.write(voyager.name, " Modell: ", voyager.modell, "<br>");
+
+        document.write("<br>");
+
+
+        // Methoden aufrufen
+        document.write(enterprise.entfernen(5));
+        document.write(voyager.entfernen(10));
+        document.write(voyager.entfernen(35));
+
       </script>
     </p>
+
   </main>
+
   <script src="../js/kurs-navigation.js"></script>
+
 </body>
 
 </html>
