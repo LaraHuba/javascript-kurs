@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
   <meta charset="utf-8">
   <title>Objekt Date</title>
@@ -7,6 +8,7 @@
   <link type="text/css" rel="stylesheet" href="../css/style.min.css">
   <link rel="stylesheet" href="../css/kurs-praxis.css">
 </head>
+
 <body>
   <header class="site-header">
     <div class="wrapper">
@@ -29,12 +31,12 @@
       document.write("Greenwichzeit: <b>" + zeit.toGMTString() + "</b><br>");
       document.write("Lokale Ausgabe: <b>" + zeit.toLocaleString() + "</b><br>");
       document.write("Abweichung: <b>" + zeit.getTimezoneOffset() + " Minuten</b><br>");
-      const jahr  = zeit.getFullYear();
+      const jahr = zeit.getFullYear();
       const monat = zeit.getMonth() + 1;
-      const tag   = zeit.getDate();
-    
+      const tag = zeit.getDate();
+
       document.write("Heute ist der <b>" + tag.toString().padStart(2, "0") + "." + monat.toString().padStart(2, "0") + "." + jahr + "</b><br>");
-      dann = zeit.getTime() + (150*24*60*60*1000); // 150 Tage in Millisekunden umrechnen
+      let dann = zeit.getTime() + (150 * 24 * 60 * 60 * 1000); // 150 Tage in Millisekunden umrechnen
       /* Zeit auf neues Datum (+150 Tage) setzen */
       zeit.setTime(dann);
       document.write("In 150 Tagen ist <b>" + zeit.toLocaleString() + "</b><br>");
@@ -42,4 +44,5 @@
   </main>
   <script src="../js/kurs-navigation.js"></script>
 </body>
+
 </html>
